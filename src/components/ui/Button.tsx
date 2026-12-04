@@ -1,7 +1,8 @@
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> {
   variant?: 'primary' | 'ghost'
   as?: 'button' | 'a'
   href?: string
+  onClick?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>
 }
 
 export function Button({
@@ -49,7 +50,7 @@ export function Button({
         href={href}
         className={classes}
         style={style}
-        onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
+        onClick={onClick}
       >
         {inner}
       </a>
