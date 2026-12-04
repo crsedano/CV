@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050810;
+  --color-surface: #090d1a;
+  --color-surface-hover: #0d1428;
+  --color-border: #141d35;
+  --color-border-bright: #1e2f52;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+  --color-accent-bright: #60a5fa;
+  --color-accent-muted: rgba(59, 130, 246, 0.09);
+  --color-text-primary: #edf2ff;
+  --color-text-secondary: #7b8db0;
+  --color-text-muted: #3d5075;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(rgba(255,255,255,0.016) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border-bright); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+
+.cursor-wrapper {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+
+.cursor-glow {
+  position: fixed;
+  top: 0; left: 0;
+  width: 180px; height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,0.09) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9995;
+  will-change: transform;
+}
+
+
+.cursor-ring-wrap {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9997;
+  will-change: transform;
+}
+.cursor-ring {
+  width: 44px; height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  mix-blend-mode: exclusion;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+.cursor-ring[data-hover="true"]  { transform: scale(1.9); }
+.cursor-ring[data-click="true"]  { transform: scale(0.75); }
+
+
+.cursor-dot-wrap {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 10px; height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #bfdbfe;
+  box-shadow:
+    0 0 0 2px rgba(147,197,253,0.25),
+    0 0 14px rgba(96,165,250,1),
+    0 0 30px rgba(59,130,246,0.8),
+    0 0 60px rgba(59,130,246,0.35);
+  transition: transform 0.15s ease, opacity 0.2s;
+}
+.cursor-dot[data-hover="true"] { transform: scale(0.5); opacity: 0.8; }
+.cursor-dot[data-click="true"] { transform: scale(2.5); }
+
+
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.18) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0s;
+}
+.btn-shimmer:hover::after {
+  transform: translateX(200%);
+  transition: transform 0.5s ease-out;
+}
+
+
+@keyframes gradient-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+.text-gradient-animated {
+  background: linear-gradient(135deg, #fff 0%, #fff 30%, #93c5fd 55%, #818cf8 70%, #c4b5fd 85%, #fff 100%);
+  background-size: 300% 300%;
+  animation: gradient-flow 6s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.06); }
+  66%       { transform: translate(-18px, 12px) scale(0.96); }
+}
+.blob-1 { animation: blob-drift 10s ease-in-out infinite; }
+.blob-2 { animation: blob-drift 13s ease-in-out infinite reverse; }
+.blob-3 { animation: blob-drift 16s ease-in-out infinite; }
+
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; }
+.reveal.visible {
+  animation: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reveal-delay-1.visible { animation-delay: 0.1s; }
+.reveal-delay-2.visible { animation-delay: 0.2s; }
+.reveal-delay-3.visible { animation-delay: 0.3s; }
+.reveal-delay-4.visible { animation-delay: 0.4s; }
