@@ -20,7 +20,7 @@ export const PERSON: PersonInfo = {
   location: 'Huancayo, Perú',
   experience: 'Más de 7 años',
   specialty: 'Software Development',
-  photo: '/zQfSS5L8fKfkqDah9aqe5VmTmes.avif',
+  photo: `${import.meta.env.BASE_URL}zQfSS5L8fKfkqDah9aqe5VmTmes.avif`,
 }
 
 export const SPECIALTIES: Specialty[] = [
