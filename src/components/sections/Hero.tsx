@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { PERSON } from '@/data/portfolio'
@@ -50,12 +50,16 @@ export function Hero() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
-          <Button as="a" href="#especialidades">
-            Ver especialidades
+          <Button as="a" href="#experiencia">
+            Ver experiencia
             <ArrowRight size={15} />
           </Button>
           <Button as="a" href="#contacto" variant="ghost">
             Contactar
+          </Button>
+          <Button variant="ghost" onClick={() => window.print()}>
+            <Download size={15} />
+            Descargar CV
           </Button>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { NAV_ITEMS } from '@/data/portfolio'
 import { useActiveSection } from '@/hooks/useActiveSection'
 
-const SECTION_IDS = ['perfil', 'especialidades', 'enfoque', 'contacto']
+const SECTION_IDS = ['perfil', 'experiencia', 'stack', 'especialidades', 'enfoque', 'contacto']
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)

@@ -91,6 +91,7 @@ export function About() {
             <div className="space-y-4">
               <StatRow label="Especialidad" value={PERSON.specialty} />
               <StatRow label="Ubicación" value={PERSON.location} />
+              <StatRow label="Formación" value={PERSON.education} />
             </div>
           </div>
         </div>

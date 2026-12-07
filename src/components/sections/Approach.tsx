@@ -70,7 +70,7 @@ export function Approach() {
       className="mx-auto max-w-6xl px-6 py-28"
       aria-labelledby="approach-heading"
     >
-      <SectionLabel text="03 / Enfoque de trabajo" className="mb-5 block" />
+      <SectionLabel text="05 / Enfoque de trabajo" className="mb-5 block" />
 
       <h2
         ref={headingRef}

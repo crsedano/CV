@@ -90,7 +90,7 @@ export function Specialties() {
       className="mx-auto max-w-6xl px-6 py-28"
       aria-labelledby="specialties-heading"
     >
-      <SectionLabel text="02 / Especialidades" className="mb-5 block" />
+      <SectionLabel text="04 / Especialidades" className="mb-5 block" />
 
       <h2
         ref={headingRef}

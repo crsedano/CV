@@ -1,10 +1,10 @@
-import { ExternalLink, Mail, Share2 } from 'lucide-react'
+import { ExternalLink, Mail, Phone, Share2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { CONTACT_LINKS } from '@/data/portfolio'
 import type { ContactLink } from '@/types'
 
-const ICON_MAP: Record<string, LucideIcon> = { Mail, Linkedin: Share2, Github: ExternalLink }
+const ICON_MAP: Record<string, LucideIcon> = { Mail, Phone, Linkedin: Share2, Github: ExternalLink }
 
 function ContactItem({ link }: { link: ContactLink }) {
   const Icon = ICON_MAP[link.icon]
@@ -82,7 +82,7 @@ export function Contact() {
       className="mx-auto max-w-6xl px-6 py-28"
       aria-labelledby="contact-heading"
     >
-      <SectionLabel text="04 / Contacto" className="mb-5 block" />
+      <SectionLabel text="06 / Contacto" className="mb-5 block" />
 
       <div className="grid gap-14 md:grid-cols-2 md:gap-20">
         <div>

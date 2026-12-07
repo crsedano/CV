@@ -38,5 +38,23 @@ export interface PersonInfo {
   location: string
   experience: string
   specialty: string
+  education: string
   photo: string
+}
+
+export interface WorkExperience {
+  id: string
+  company: string
+  role: string
+  startDate: string
+  endDate: string | null
+  location: string
+  description: string
+  highlights: string[]
+  projects?: string[]
+}
+
+export interface TechGroup {
+  category: string
+  items: string[]
 }

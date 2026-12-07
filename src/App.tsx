@@ -4,8 +4,10 @@ import { Navbar } from '@/components/layout/Navbar'
 import { About } from '@/components/sections/About'
 import { Approach } from '@/components/sections/Approach'
 import { Contact } from '@/components/sections/Contact'
+import { Experience } from '@/components/sections/Experience'
 import { Hero } from '@/components/sections/Hero'
 import { Specialties } from '@/components/sections/Specialties'
+import { Stack } from '@/components/sections/Stack'
 
 function Divider() {
   return (
@@ -36,6 +38,10 @@ export default function App() {
         <Hero />
         <Divider />
         <About />
+        <Divider />
+        <Experience />
+        <Divider />
+        <Stack />
         <Divider />
         <Specialties />
         <Divider />
